@@ -1,0 +1,17 @@
+{% extends 'master.html' %}
+{% load django_bootstrap5 %}
+{% block title %}
+    Add Product
+{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <h2>Add new product</h2>
+        <form action="{% url 'add' %}" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+{#            {{ form.as_p }}#}
+            {% bootstrap_form form %}
+            <button class="btn btn-info">Submit</button>
+        </form>
+    </div>
+{% endblock %}

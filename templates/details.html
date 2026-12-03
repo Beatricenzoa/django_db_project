@@ -1,0 +1,29 @@
+{% extends 'master.html' %}
+{% load humanize %}
+{% block title %}
+    Product Details - {{ product.name }}
+{% endblock %}
+
+{% block body %}
+    <div class="container">
+    <div class="row">
+        <div class="col-sm-4">
+            <img src="{{ product.pic.url }}" alt="{{ product.name }}" class="img-fluid">
+        </div>
+        <div class="col-sm-8">
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.category }}</p>
+            <p>Cost Ksh {{ product.cost | intcomma }}</p>
+            <p>Price Ksh {{ product.price | intcomma }}</p>
+            <p class="text-success">Discount {{ product.discount }}</p>
+            {% if product.for_sale %}
+            	<p>For Sale</p>
+             {% else %}
+                <p>Not for Sale</p>
+            {% endif %}
+            <p>Created {{ product.created_at | naturaltime}}</p>
+
+        </div>
+    </div>
+    </div>
+{% endblock %}
